@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zawet Video · Видео из скриншотов</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="common.css">
+<header><strong><img src="mark.svg" width="32" alt="">Zawet Video</strong><nav><a href="https://github.com/YTOUY/zawet-video">GitHub</a><a href="https://t.me/zawet_ai/10">Помощь</a></nav></header>
+<main><h1>Видео из скриншотов</h1><p>Выбери до 60 изображений из одной папки. Расставь кадры и добавь подписи. Сохрани plan.json рядом с изображениями. Для сборки MP4 запусти команду ниже.</p><div class="workspace"><section><label>Снимки<input type="file" id="images" multiple accept="image/png,image/jpeg,image/webp"></label><label>Формат<select id="mode"><option value="vertical">9 × 16</option><option value="square">1 × 1</option><option value="wide">16 × 9</option></select></label><div id="list"></div></section>
+<section class="output"><h2>Результат</h2><textarea id="result" aria-label="Результат" spellcheck="false" readonly></textarea>
+<div role="status" id="status"></div><button id="download">Скачать файл</button> <button id="copy">Копировать</button></section></div>
+<article><h2>Как запустить</h2><p>Понадобятся Python 3.11+ и FFmpeg с libx264 в PATH. Распакуй код, открой терминал в папке проекта. Файл plan.json и снимки положи туда же. До трёх строк на кадр. Поддерживаются 9 × 16, 1 × 1 и 16 × 9, частота 24 кадра/с. Для своего шрифта добавь --font с путём к TTF. Выбери новое имя для каждого ролика.</p><pre>python -m pip install -r requirements.txt
+python video.py plan.json demo.mp4</pre><a href="https://github.com/YTOUY/zawet-video/archive/refs/heads/main.zip">Скачать проект с GitHub</a></article>
+<footer><a href="https://zawetqq.rest/ai/">Zawet AI</a> · <a href="https://t.me/zawetqq">@zawetqq</a></footer></main>
+<script src="app.js"></script><script>
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').value);$('copy').textContent='Готово';setTimeout(()=>$('copy').textContent='Копировать',1600)}catch{$('result').select()}}
+$('download').onclick=()=>{const a=document.createElement('a');a.download='plan.json';if($('mode')?.value==='css')a.download='palette.css';a.href=URL.createObjectURL(new Blob([$('result').value],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+</script></html>

@@ -1,0 +1,23 @@
+@font-face{font-family:M;src:url(latin.woff2)}@font-face{font-family:M;src:url(cyrillic.woff2);unicode-range:U+0400-052f}
+*{box-sizing:border-box}body{margin:auto;width:min(92%,1140px);background:#f6f7f2;color:#14271f;font:500 17px/1.6 M,Arial,sans-serif}
+header,nav,strong{display:flex;align-items:center;gap:14px}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #ced6cf}strong{font-size:23px;letter-spacing:-.05em}
+a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(34px,5vw,68px);letter-spacing:-.06em;line-height:1.04;margin:56px 0 16px}
+h2{font-size:26px;margin:0;letter-spacing:-.04em}p{max-width:76ch;color:#49584f;margin:12px 0 28px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+section{padding:28px;background:white;border-radius:20px;min-width:0}
+.output{background:#152a21;color:white;position:sticky;top:16px}
+label{display:block;font-weight:700;margin-bottom:16px}input,select,textarea,pre{font:inherit;padding:12px;border:1px solid #cbd6cb;border-radius:8px;max-width:100%;min-width:0}
+input:not([type=checkbox]),select,textarea{width:100%;margin-top:8px;display:block}
+input[type=checkbox]{accent-color:#19352a}
+textarea,pre{font:15px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0e1e17;color:#deefa9}
+textarea{height:238px;resize:vertical;border-color:#44614f;margin:16px 0}
+#status{font-size:15px;margin-bottom:16px}
+button,input::file-selector-button{border:none;background:#dafa88;color:#12251e;border-radius:9px;padding:12px 16px;cursor:pointer;font:700 15px M,Arial,sans-serif;transition:opacity .15s}
+button:hover{opacity:.82}button:disabled{opacity:.4}#copy{background:#334d40;color:white}
+canvas{display:block;width:100%;max-height:380px;object-fit:fill;cursor:crosshair;border-radius:10px}
+#palette{display:flex;flex-wrap:wrap;gap:6px;margin:14px auto}
+#list{max-height:410px;overflow:auto;overflow-wrap:anywhere;margin-top:12px}#list label{font-size:15px;margin-bottom:8px}
+fieldset{min-width:0;border:1px solid #d5dad6;margin:0 0 16px;border-radius:12px}
+article,footer{margin:48px 0;padding-top:24px;border-top:1px solid #ced6cf}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}section{padding:18px}strong{font-size:18px;gap:6px}nav{font-size:14px;gap:8px}header{flex-wrap:wrap}h1{margin-top:32px}button{margin:4px 0}canvas{max-height:none}}
